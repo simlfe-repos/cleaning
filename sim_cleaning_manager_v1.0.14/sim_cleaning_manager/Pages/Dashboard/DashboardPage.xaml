@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="sim_cleaning_manager.Pages.Dashboard.DashboardPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:viewModels="clr-namespace:sim_cleaning_manager.ViewModels"
+	x:DataType="viewModels:DashboardViewModel"
+	Shell.NavBarIsVisible="False"
+	BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+	<ScrollView>
+		<VerticalStackLayout Padding="{OnIdiom Phone='16,18,16,28', Tablet='28,24,28,32', Desktop='32,28,32,36'}" Spacing="18" MaximumWidthRequest="1280" HorizontalOptions="Center">
+			<Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+				<VerticalStackLayout Spacing="3" VerticalOptions="Center">
+					<Label Text="Good morning" Style="{StaticResource Caption1}" Opacity="0.55"/>
+					<Label Text="{Binding EmployeeName}" Style="{StaticResource LargeTitle}"/>
+					<Label Text="{Binding Role}" Style="{StaticResource Caption1}" Opacity="0.5"/>
+				</VerticalStackLayout>
+				<Border Grid.Column="1" WidthRequest="48" HeightRequest="48" Padding="10" BackgroundColor="{StaticResource SoftBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+					<Image Source="{StaticResource IconPerson}"/>
+				</Border>
+			</Grid>
+
+			<Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+				<Border Padding="16" BackgroundColor="{StaticResource PrimaryBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 20">
+					<Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="5">
+						<Border WidthRequest="40" HeightRequest="40" Padding="8" BackgroundColor="#25FFFFFF" StrokeThickness="0" StrokeShape="RoundRectangle 12"><Image Source="{StaticResource IconPackage}"/></Border>
+						<Label Grid.Column="1" Text="Received today" TextColor="White" FontSize="13" Opacity="0.82" VerticalOptions="Center"/>
+						<Label Grid.Row="1" Grid.ColumnSpan="2" Text="—" TextColor="White" FontSize="26" FontAttributes="Bold"/>
+					</Grid>
+				</Border>
+				<Border Grid.Column="1" Padding="16" BackgroundColor="{StaticResource CardBackground}" StrokeThickness="0" StrokeShape="RoundRectangle 20">
+					<Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="5">
+						<Border WidthRequest="40" HeightRequest="40" Padding="8" BackgroundColor="{StaticResource SoftGreen}" StrokeThickness="0" StrokeShape="RoundRectangle 12"><Image Source="{StaticResource IconDelivery}"/></Border>
+						<Label Grid.Column="1" Text="Delivered today" FontSize="13" Opacity="0.55" VerticalOptions="Center"/>
+						<Label Grid.Row="1" Grid.ColumnSpan="2" Text="—" FontSize="26" FontAttributes="Bold"/>
+					</Grid>
+				</Border>
+			</Grid>
+
+			<Grid ColumnDefinitions="*,*" ColumnSpacing="10" MaximumWidthRequest="520" HorizontalOptions="Start">
+				<Button x:Name="CarpetButton" Text="Carpet" Clicked="OnCarpetClicked" Style="{StaticResource ModeButtonActive}"/>
+				<Button x:Name="SeatButton" Grid.Column="1" Text="Seat" Clicked="OnSeatClicked" Style="{StaticResource ModeButtonInactive}"/>
+			</Grid>
+
+			<Label Text="Today" Style="{StaticResource Title3}" Margin="0,4,0,0"/>
+			<Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+				<Border Padding="15" BackgroundColor="{StaticResource CardBackground}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+					<Grid ColumnDefinitions="Auto,*" ColumnSpacing="12"><Border WidthRequest="38" HeightRequest="38" Padding="8" BackgroundColor="{StaticResource SoftBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 11"><Image Source="{StaticResource IconOrders}"/></Border><VerticalStackLayout Grid.Column="1" Spacing="2"><Label Text="Orders" Style="{StaticResource Body2Strong}"/><Label Text="Open order workflow" Style="{StaticResource Caption2}" Opacity="0.55"/></VerticalStackLayout></Grid>
+				</Border>
+				<Border Grid.Column="1" Padding="15" BackgroundColor="{StaticResource CardBackground}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+					<Grid ColumnDefinitions="Auto,*" ColumnSpacing="12"><Border WidthRequest="38" HeightRequest="38" Padding="8" BackgroundColor="{StaticResource SoftGreen}" StrokeThickness="0" StrokeShape="RoundRectangle 11"><Image Source="{StaticResource IconPeople}"/></Border><VerticalStackLayout Grid.Column="1" Spacing="2"><Label Text="Customers" Style="{StaticResource Body2Strong}"/><Label Text="Search and add customers" Style="{StaticResource Caption2}" Opacity="0.55"/></VerticalStackLayout></Grid>
+				</Border>
+				<Border Grid.Row="1" Padding="15" BackgroundColor="{StaticResource CardBackground}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+					<Grid ColumnDefinitions="Auto,*" ColumnSpacing="12"><Border WidthRequest="38" HeightRequest="38" Padding="8" BackgroundColor="#FFF2DD" StrokeThickness="0" StrokeShape="RoundRectangle 11"><Image Source="{StaticResource IconPerson}"/></Border><VerticalStackLayout Grid.Column="1" Spacing="2"><Label Text="Management" Style="{StaticResource Body2Strong}"/><Label Text="Vehicles, definitions and SMS" Style="{StaticResource Caption2}" Opacity="0.55"/></VerticalStackLayout></Grid>
+				</Border>
+				<Border Grid.Row="1" Grid.Column="1" Padding="15" BackgroundColor="{StaticResource CardBackground}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+					<Grid ColumnDefinitions="Auto,*" ColumnSpacing="12"><Border WidthRequest="38" HeightRequest="38" Padding="8" BackgroundColor="{StaticResource SoftGray}" StrokeThickness="0" StrokeShape="RoundRectangle 11"><Image Source="{StaticResource IconSettings}"/></Border><VerticalStackLayout Grid.Column="1" Spacing="2"><Label Text="Settings" Style="{StaticResource Body2Strong}"/><Label Text="Account and application" Style="{StaticResource Caption2}" Opacity="0.55"/></VerticalStackLayout></Grid>
+				</Border>
+			</Grid>
+
+			<Grid ColumnDefinitions="{OnIdiom Phone='*,*', Tablet='*,*,*', Desktop='*,*,*'}" RowDefinitions="{OnIdiom Phone='Auto,Auto', Tablet='Auto', Desktop='Auto'}" ColumnSpacing="10" RowSpacing="10">
+				<Button Text="Open orders" Command="{Binding OpenOrdersCommand}" Style="{StaticResource PrimaryActionButton}"/>
+				<Button Grid.Column="1" Text="Customers" Command="{Binding OpenCustomersCommand}" Style="{StaticResource SecondaryActionButton}"/>
+				<Button Grid.Row="{OnIdiom Phone=1, Tablet=0, Desktop=0}" Grid.Column="{OnIdiom Phone=0, Tablet=2, Desktop=2}" Text="Management" Command="{Binding OpenManagementCommand}" Style="{StaticResource SecondaryActionButton}"/>
+			</Grid>
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

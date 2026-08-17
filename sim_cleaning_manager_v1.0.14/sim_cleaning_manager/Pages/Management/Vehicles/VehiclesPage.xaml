@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="sim_cleaning_manager.Pages.Management.Vehicles.VehiclesPage"
+ xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ Shell.NavBarIsVisible="False" BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+ <Grid RowDefinitions="Auto,Auto,*" Padding="{OnIdiom Phone='16,18,16,24', Desktop='36,30,36,34'}" RowSpacing="16">
+  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14"><Button Text="‹" FontSize="34" WidthRequest="46" HeightRequest="46" Padding="0" BackgroundColor="Transparent" TextColor="{StaticResource PrimaryBlue}" Clicked="OnBackClicked"/><VerticalStackLayout Grid.Column="1" VerticalOptions="Center"><Label Text="Vehicles" Style="{StaticResource LargeTitle}"/><Label Text="Company vehicles and delivery assignments" Style="{StaticResource Caption1}" Opacity="0.58"/></VerticalStackLayout></Grid>
+  <Border Grid.Row="1" Padding="18" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 20">
+   <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Center" JustifyContent="Start"><Entry x:Name="NameEntry" Placeholder="Vehicle name" WidthRequest="240" Margin="0,0,8,8"/><Entry x:Name="PlateEntry" Placeholder="Plate number" WidthRequest="190" Margin="0,0,8,8"/><Entry x:Name="DriverEntry" Placeholder="Driver" WidthRequest="190" Margin="0,0,8,8"/><Button Text="Add vehicle" Style="{StaticResource PrimaryActionButton}" Clicked="OnAddClicked" Margin="0,0,0,8"/></FlexLayout>
+  </Border>
+  <Grid Grid.Row="2">
+   <CollectionView ItemsSource="{Binding Vehicles}" SelectionMode="None"><CollectionView.ItemsLayout><GridItemsLayout Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}" Orientation="Vertical" HorizontalItemSpacing="12" VerticalItemSpacing="12"/></CollectionView.ItemsLayout><CollectionView.EmptyView><VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8"><Label Text="No vehicles yet" Style="{StaticResource Title3}"/><Label Text="Add the company's first vehicle above." Style="{StaticResource Caption1}" Opacity="0.55"/></VerticalStackLayout></CollectionView.EmptyView><CollectionView.ItemTemplate><DataTemplate><Border Padding="16" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18"><VerticalStackLayout Spacing="5"><Label Text="{Binding Name}" Style="{StaticResource Title3}"/><Label Text="{Binding PlateNumber}" Style="{StaticResource Body2}"/><Label Text="{Binding DriverName}" Style="{StaticResource Caption1}" Opacity="0.58"/><Label Text="ACTIVE" TextColor="{StaticResource AccentGreen}" FontAttributes="Bold" FontSize="11" IsVisible="{Binding IsActive}"/></VerticalStackLayout></Border></DataTemplate></CollectionView.ItemTemplate></CollectionView>
+   <ActivityIndicator IsVisible="{Binding IsLoading}" IsRunning="{Binding IsLoading}" HorizontalOptions="Center" VerticalOptions="Start"/>
+  </Grid>
+  <Label Grid.Row="2" x:Name="ErrorLabel" TextColor="{StaticResource AccentRed}" IsVisible="False" VerticalOptions="End"/>
+ </Grid>
+</ContentPage>

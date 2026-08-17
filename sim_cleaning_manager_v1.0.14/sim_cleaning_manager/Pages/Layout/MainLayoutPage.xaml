@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="sim_cleaning_manager.Pages.Layout.MainLayoutPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	Shell.NavBarIsVisible="False"
+	Shell.TabBarIsVisible="False"
+	BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+	<Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="Auto,*">
+		<!-- Desktop / tablet navigation -->
+		<Border x:Name="DesktopSidebar" Grid.RowSpan="3" Grid.Column="0" IsVisible="{OnIdiom Phone=False, Tablet=True, Desktop=True}" WidthRequest="248" Padding="14,20,14,16" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" Stroke="Transparent">
+			<Grid RowDefinitions="Auto,*,Auto">
+				<Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="8,4,8,24">
+					<Border WidthRequest="44" HeightRequest="44" Padding="9" BackgroundColor="{StaticResource PrimaryBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 13"><Image Source="{StaticResource IconHome}"/></Border>
+					<VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0"><Label Text="SIM CLEANING" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource PrimaryBlue}" CharacterSpacing="1"/><Label Text="Manager" FontSize="19" FontAttributes="Bold"/></VerticalStackLayout>
+				</Grid>
+				<VerticalStackLayout Grid.Row="1" Spacing="6">
+					<Button x:Name="DesktopHomeButton" Text="  Home" ImageSource="{StaticResource IconHome}" Clicked="OnHomeClicked" Style="{StaticResource NavigationButton}"/>
+					<Button x:Name="DesktopCustomersButton" Text="  Customers" ImageSource="{StaticResource IconPeople}" Clicked="OnCustomersClicked" Style="{StaticResource NavigationButton}"/>
+					<Button x:Name="DesktopOrdersButton" Text="  Orders" ImageSource="{StaticResource IconOrders}" Clicked="OnOrdersClicked" Style="{StaticResource NavigationButton}"/>
+					<Button x:Name="DesktopManagementButton" Text="  Management" ImageSource="{StaticResource IconPerson}" Clicked="OnManagementClicked" Style="{StaticResource NavigationButton}"/>
+					<Button x:Name="DesktopSettingsButton" Text="  Settings" ImageSource="{StaticResource IconSettings}" Clicked="OnSettingsClicked" Style="{StaticResource NavigationButton}"/>
+				</VerticalStackLayout>
+				<VerticalStackLayout Grid.Row="2" Spacing="8" Padding="8,12,8,0">
+					<Label Text="Connected securely" FontSize="11" Opacity="0.45"/>
+					<Button Text="Sign out" Clicked="OnSignOutClicked" Style="{StaticResource NavigationDangerButton}"/>
+				</VerticalStackLayout>
+			</Grid>
+		</Border>
+
+		<!-- Mobile header -->
+		<Border x:Name="MobileHeader" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" IsVisible="{OnIdiom Phone=True, Tablet=False, Desktop=False}" Padding="16,14" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0">
+			<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+				<Border WidthRequest="40" HeightRequest="40" Padding="9" BackgroundColor="{StaticResource PrimaryBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 12"><Image Source="{StaticResource IconHome}"/></Border>
+				<VerticalStackLayout Grid.Column="1" VerticalOptions="Center"><Label Text="SIM CLEANING" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource PrimaryBlue}"/><Label Text="Manager" FontSize="17" FontAttributes="Bold"/></VerticalStackLayout>
+				<Button Grid.Column="2" Text="Sign out" Clicked="OnSignOutClicked" BackgroundColor="Transparent" TextColor="{StaticResource AccentRed}" FontAttributes="Bold" Padding="8,0"/>
+			</Grid>
+		</Border>
+
+		<ContentView x:Name="PageHost" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}"/>
+		<ContentView x:Name="MobilePageHost" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}" IsVisible="False"/>
+
+		<!-- Mobile bottom navigation -->
+		<Border x:Name="MobileBottomNavigation" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" IsVisible="{OnIdiom Phone=True, Tablet=False, Desktop=False}" Padding="8,7,8,10" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0">
+			<Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+				<Button Text="Home" ImageSource="{StaticResource IconHome}" Clicked="OnHomeClicked" Style="{StaticResource MobileNavButton}"/>
+				<Button Text="Customers" ImageSource="{StaticResource IconPeople}" Clicked="OnCustomersClicked" Style="{StaticResource MobileNavButton}"/>
+				<Button Text="Orders" ImageSource="{StaticResource IconOrders}" Clicked="OnOrdersClicked" Style="{StaticResource MobileNavButton}"/>
+				<Button Text="Manage" ImageSource="{StaticResource IconPerson}" Clicked="OnManagementClicked" Style="{StaticResource MobileNavButton}"/>
+			</Grid>
+		</Border>
+	</Grid>
+</ContentPage>

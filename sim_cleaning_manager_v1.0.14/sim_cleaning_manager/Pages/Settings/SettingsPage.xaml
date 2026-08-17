@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="sim_cleaning_manager.Pages.Settings.SettingsPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	Shell.NavBarIsVisible="False"
+	Shell.TabBarIsVisible="False"
+	BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+	<ScrollView>
+		<VerticalStackLayout Padding="{OnIdiom Phone='16,18,16,28', Desktop='28,26,28,36'}" Spacing="18" MaximumWidthRequest="1000" HorizontalOptions="Center">
+			<VerticalStackLayout Spacing="3">
+				<Label Text="Settings" Style="{StaticResource LargeTitle}" />
+				<Label Text="Account and application preferences" Style="{StaticResource Caption1}" Opacity="0.55" />
+			</VerticalStackLayout>
+
+			<Border Padding="18" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 20">
+				<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+					<Border WidthRequest="50" HeightRequest="50" Padding="11" BackgroundColor="{StaticResource SoftBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 16">
+						<Image Source="{StaticResource IconPerson}" />
+					</Border>
+					<VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+						<Label Text="Employee account" Style="{StaticResource Body2Strong}" />
+						<Label Text="Authentication and company access" Style="{StaticResource Caption1}" Opacity="0.55" />
+					</VerticalStackLayout>
+				</Grid>
+			</Border>
+
+			<Label Text="Security" Style="{StaticResource Title3}" Margin="0,8,0,0" />
+			<Border Padding="16" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+				<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="14">
+					<Label Text="Connection" Style="{StaticResource Body2Strong}" />
+					<Label Grid.Column="1" Text="HTTPS" TextColor="{StaticResource AccentGreen}" FontAttributes="Bold" />
+					<Label Grid.Row="1" Text="Authentication" Style="{StaticResource Body2Strong}" />
+					<Label Grid.Row="1" Grid.Column="1" Text="JWT" TextColor="{StaticResource AccentGreen}" FontAttributes="Bold" />
+				</Grid>
+			</Border>
+
+			<Button Text="Sign out" Clicked="OnSignOutClicked" BackgroundColor="{StaticResource SoftRed}" TextColor="{StaticResource AccentRed}" FontAttributes="Bold" CornerRadius="14" HeightRequest="52" />
+
+			<Label Text="Application" Style="{StaticResource Title3}" Margin="0,8,0,0" />
+			<Border Padding="16" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+				<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="14">
+					<Label Text="Version" Style="{StaticResource Body2Strong}" />
+					<Label Grid.Column="1" Text="1.0.14" Opacity="0.58" />
+					<Label Grid.Row="1" Text="Backend" Style="{StaticResource Body2Strong}" />
+					<Label Grid.Row="1" Grid.Column="1" Text="Secure API" Opacity="0.58" />
+				</Grid>
+			</Border>
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

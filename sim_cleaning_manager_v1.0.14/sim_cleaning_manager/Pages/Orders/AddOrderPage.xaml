@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="sim_cleaning_manager.Pages.Orders.AddOrderPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,32" Spacing="16" MaximumWidthRequest="620" HorizontalOptions="Center">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Button Text="‹" FontSize="38" WidthRequest="48" HeightRequest="48" Padding="0" BackgroundColor="Transparent" TextColor="{StaticResource PrimaryBlue}" Clicked="OnBackClicked" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                    <Label Text="New order" FontSize="26" FontAttributes="Bold" />
+                    <Label Text="Create an order for an existing customer" FontSize="13" Opacity="0.58" />
+                </VerticalStackLayout>
+            </Grid>
+            <Border Padding="20" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="13">
+                    <Label Text="Customer" FontAttributes="Bold" />
+                    <Picker x:Name="CustomerPicker" Title="Select customer" ItemDisplayBinding="{Binding Name}" />
+                    <Label Text="Square meters" FontAttributes="Bold" />
+                    <Entry x:Name="SquareMetersEntry" Placeholder="0.00" Keyboard="Numeric" />
+                    <Label Text="Price" FontAttributes="Bold" />
+                    <Entry x:Name="PriceEntry" Placeholder="0.00" Keyboard="Numeric" />
+                    <Label Text="Notes" FontAttributes="Bold" />
+                    <Editor x:Name="NotesEditor" Placeholder="Optional notes" AutoSize="TextChanges" MinimumHeightRequest="90" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource AccentRed}" IsVisible="False" FontSize="13" />
+                    <Button Text="Create order" Clicked="OnSaveClicked" HeightRequest="54" BackgroundColor="{StaticResource PrimaryBlue}" TextColor="White" CornerRadius="16" FontAttributes="Bold" />
+                    <ActivityIndicator x:Name="BusyIndicator" IsVisible="False" IsRunning="False" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

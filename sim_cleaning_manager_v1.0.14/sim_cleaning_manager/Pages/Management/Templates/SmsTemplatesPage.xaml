@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="sim_cleaning_manager.Pages.Management.Templates.SmsTemplatesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="18" MaximumWidthRequest="1100" HorizontalOptions="Center">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <Button Text="Back" Clicked="OnBackClicked" />
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="SMS Templates" Style="{StaticResource LargeTitle}" />
+                    <Label Text="Message templates used by operational stages" Style="{StaticResource Caption1}" Opacity="0.58" />
+                </VerticalStackLayout>
+            </Grid>
+            <Border Padding="18" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout>
+                    <Label Text="Receiving" Style="{StaticResource Title3}" />
+                    <Label Text="Template configuration is controlled by the company backend." Style="{StaticResource Caption1}" Opacity="0.55" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Padding="18" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout>
+                    <Label Text="Washing" Style="{StaticResource Title3}" />
+                    <Label Text="Template configuration is controlled by the company backend." Style="{StaticResource Caption1}" Opacity="0.55" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Padding="18" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout>
+                    <Label Text="Ready" Style="{StaticResource Title3}" />
+                    <Label Text="Template configuration is controlled by the company backend." Style="{StaticResource Caption1}" Opacity="0.55" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Padding="18" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout>
+                    <Label Text="Delivery" Style="{StaticResource Title3}" />
+                    <Label Text="Template configuration is controlled by the company backend." Style="{StaticResource Caption1}" Opacity="0.55" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

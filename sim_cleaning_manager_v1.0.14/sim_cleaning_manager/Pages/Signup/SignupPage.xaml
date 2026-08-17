@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="sim_cleaning_manager.Pages.Signup.SignupPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:sim_cleaning_manager.ViewModels.Signup"
+    x:DataType="viewmodels:SignupViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+    <ScrollView>
+        <Grid Padding="20,24,20,32" RowDefinitions="Auto,*,Auto" RowSpacing="20">
+            <Button Text="‹  Back to sign in" Command="{Binding BackToLoginCommand}" HorizontalOptions="Start" BackgroundColor="Transparent" TextColor="{StaticResource PrimaryBlue}" FontAttributes="Bold" Padding="0" />
+            <VerticalStackLayout Grid.Row="1" Spacing="18" MaximumWidthRequest="500" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="3">
+                    <Label Text="Create your company" FontSize="32" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label Text="Set up your first manager account" FontSize="15" Opacity="0.58" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Border Padding="20" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 24">
+                    <VerticalStackLayout Spacing="13">
+                        <Label Text="Company name" FontAttributes="Bold" />
+                        <Entry Text="{Binding CompanyName}" Placeholder="Your cleaning company" ClearButtonVisibility="WhileEditing" />
+                        <Label Text="Manager name" FontAttributes="Bold" />
+                        <Entry Text="{Binding EmployeeName}" Placeholder="Full name" ClearButtonVisibility="WhileEditing" />
+                        <Label Text="Email" FontAttributes="Bold" />
+                        <Entry Text="{Binding Email}" Placeholder="name@company.com" Keyboard="Email" ClearButtonVisibility="WhileEditing" />
+                        <Label Text="Phone" FontAttributes="Bold" />
+                        <Entry Text="{Binding Phone}" Placeholder="Phone number" Keyboard="Telephone" ClearButtonVisibility="WhileEditing" />
+                        <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource AccentRed}" IsVisible="{Binding HasError}" FontSize="13" />
+                        <Border Padding="10" BackgroundColor="{StaticResource SoftGreen}" StrokeThickness="0" StrokeShape="RoundRectangle 12" IsVisible="{Binding HasSuccess}">
+                            <Label Text="{Binding SuccessMessage}" TextColor="#17863A" FontSize="13" />
+                        </Border>
+                        <Button Text="Create company account" Command="{Binding SignupCommand}" HeightRequest="54" BackgroundColor="{StaticResource PrimaryBlue}" TextColor="White" CornerRadius="16" FontAttributes="Bold" />
+                        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+            <Label Grid.Row="2" Text="Your account is secured through the production API." FontSize="12" Opacity="0.45" HorizontalTextAlignment="Center" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

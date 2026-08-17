@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="sim_cleaning_manager.Pages.Management.Definitions.DefinitionsPage"
+ xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ Shell.NavBarIsVisible="False" BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+ <ScrollView>
+  <VerticalStackLayout Padding="{OnIdiom Phone='16,18,16,28', Desktop='36,30,36,40'}" Spacing="22" MaximumWidthRequest="1180" HorizontalOptions="Center">
+   <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+    <Button Text="‹" FontSize="34" WidthRequest="46" HeightRequest="46" Padding="0" BackgroundColor="Transparent" TextColor="{StaticResource PrimaryBlue}" Clicked="OnBackClicked"/>
+    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center"><Label Text="Definitions" Style="{StaticResource LargeTitle}"/><Label Text="Configure the items used throughout the business" Style="{StaticResource Caption1}" Opacity="0.58"/></VerticalStackLayout>
+   </Grid>
+   <Label Text="Business definitions" Style="{StaticResource Title3}"/>
+   <CollectionView ItemsSource="{Binding Items}" SelectionMode="None">
+    <CollectionView.ItemsLayout><GridItemsLayout Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}" Orientation="Vertical" HorizontalItemSpacing="14" VerticalItemSpacing="14"/></CollectionView.ItemsLayout>
+    <CollectionView.ItemTemplate>
+     <DataTemplate>
+      <Button Text="{Binding Title}" Command="{Binding Command}" Style="{StaticResource ManagementTile}"/>
+     </DataTemplate>
+    </CollectionView.ItemTemplate>
+   </CollectionView>
+  </VerticalStackLayout>
+ </ScrollView>
+</ContentPage>

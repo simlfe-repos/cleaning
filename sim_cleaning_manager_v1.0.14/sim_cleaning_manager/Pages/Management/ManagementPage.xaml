@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="sim_cleaning_manager.Pages.Management.ManagementPage" xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" Shell.NavBarIsVisible="False" BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+ <ScrollView>
+  <VerticalStackLayout Padding="{OnIdiom Phone='16,18,16,28', Desktop='36,30,36,40'}" Spacing="22" MaximumWidthRequest="1200" HorizontalOptions="Center">
+   <VerticalStackLayout Spacing="3"><Label Text="Management" Style="{StaticResource LargeTitle}"/><Label Text="Manage the business without cluttering daily operations" Style="{StaticResource Caption1}" Opacity="0.58"/></VerticalStackLayout>
+   <Label Text="Operations" Style="{StaticResource Title3}"/>
+   <CollectionView ItemsSource="{Binding Operations}" SelectionMode="None"><CollectionView.ItemsLayout><GridItemsLayout Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}" Orientation="Vertical" HorizontalItemSpacing="14" VerticalItemSpacing="14"/></CollectionView.ItemsLayout><CollectionView.ItemTemplate><DataTemplate><Button Text="{Binding Title}" Command="{Binding Command}" Style="{StaticResource ManagementTile}"/></DataTemplate></CollectionView.ItemTemplate></CollectionView>
+   <Label Text="Definitions" Style="{StaticResource Title3}" Margin="0,8,0,0"/>
+   <Border Padding="18" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 20"><Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14"><Border WidthRequest="46" HeightRequest="46" BackgroundColor="{StaticResource SoftBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 14"><Image Source="{StaticResource IconDocument}"/></Border><VerticalStackLayout Grid.Column="1"><Label Text="Definitions" Style="{StaticResource Body2Strong}"/><Label Text="Products, areas, vehicles and communication templates" Style="{StaticResource Caption1}" Opacity="0.55"/></VerticalStackLayout><Button Grid.Column="2" Text="Open" Style="{StaticResource PrimaryActionButton}" Clicked="OnDefinitionsClicked"/></Grid></Border>
+  </VerticalStackLayout>
+ </ScrollView>
+</ContentPage>

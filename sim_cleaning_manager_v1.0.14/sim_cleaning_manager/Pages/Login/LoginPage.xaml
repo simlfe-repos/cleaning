@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+	x:Class="sim_cleaning_manager.Pages.Login.LoginPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:viewmodels="clr-namespace:sim_cleaning_manager.ViewModels"
+	x:DataType="viewmodels:LoginViewModel"
+	Shell.NavBarIsVisible="False"
+	Shell.TabBarIsVisible="False"
+	BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+	<ScrollView>
+		<Grid Padding="{OnIdiom Phone='18,22', Desktop='40,32'}" RowDefinitions="Auto,*,Auto">
+			<Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+				<Border WidthRequest="46" HeightRequest="46" Padding="10" BackgroundColor="{StaticResource PrimaryBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+					<Image Source="{StaticResource IconHome}" />
+				</Border>
+				<VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+					<Label Text="SIM CLEANING" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource PrimaryBlue}" CharacterSpacing="1.2" />
+					<Label Text="Manager" FontSize="20" FontAttributes="Bold" />
+				</VerticalStackLayout>
+			</Grid>
+
+			<VerticalStackLayout Grid.Row="1" VerticalOptions="Center" HorizontalOptions="Center" Spacing="20" MaximumWidthRequest="460">
+				<VerticalStackLayout Spacing="4">
+					<Label Text="Welcome back" Style="{StaticResource LargeTitle}" HorizontalTextAlignment="Center" />
+					<Label Text="Sign in with your employee code" Style="{StaticResource Body2}" Opacity="0.55" HorizontalTextAlignment="Center" />
+				</VerticalStackLayout>
+				<Border Padding="22" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 24">
+					<VerticalStackLayout Spacing="16">
+						<Border Padding="10,7" StrokeThickness="0" BackgroundColor="#FFF3CD" StrokeShape="RoundRectangle 11" IsVisible="{Binding IsDevelopmentMode}">
+							<Label Text="DEVELOPMENT MODE · 123456" TextColor="#664D03" FontSize="12" HorizontalTextAlignment="Center" FontAttributes="Bold" />
+						</Border>
+						<VerticalStackLayout Spacing="7">
+							<Label Text="Employee code" Style="{StaticResource Body2Strong}" />
+							<Border StrokeThickness="1" Stroke="{StaticResource Gray200Brush}" StrokeShape="RoundRectangle 16" Padding="4,0" BackgroundColor="Transparent">
+								<Entry Text="{Binding LoginCode}" Placeholder="Enter 6-digit code" Keyboard="Numeric" MaxLength="6" FontSize="24" HorizontalTextAlignment="Center" ClearButtonVisibility="WhileEditing" />
+							</Border>
+						</VerticalStackLayout>
+						<Label Text="{Binding ErrorMessage}" TextColor="{StaticResource AccentRed}" IsVisible="{Binding HasError}" HorizontalTextAlignment="Center" FontSize="13" />
+						<Button Text="Sign in" Command="{Binding LoginCommand}" Style="{StaticResource PrimaryActionButton}" HeightRequest="56" FontSize="16" />
+						<Button Text="Create company account" Clicked="OnSignupClicked" HeightRequest="48" BackgroundColor="Transparent" TextColor="{StaticResource PrimaryBlue}" FontAttributes="Bold" />
+						<ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" />
+					</VerticalStackLayout>
+				</Border>
+			</VerticalStackLayout>
+			<Label Grid.Row="2" Text="Secure company access · HTTPS + JWT" Style="{StaticResource Caption2}" Opacity="0.45" HorizontalTextAlignment="Center" />
+		</Grid>
+	</ScrollView>
+</ContentPage>

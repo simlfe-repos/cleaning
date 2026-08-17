@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="sim_cleaning_manager.Pages.Customers.CustomersPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:vm="clr-namespace:sim_cleaning_manager.ViewModels.Customers"
+	xmlns:models="clr-namespace:sim_cleaning_manager.Models"
+	x:DataType="vm:CustomersViewModel"
+	Shell.NavBarIsVisible="False"
+	Shell.TabBarIsVisible="False"
+	BackgroundColor="{AppThemeBinding Light={StaticResource AppBackground}, Dark={StaticResource AppBackgroundDark}}">
+	<Grid RowDefinitions="Auto,Auto,*">
+		<Grid Padding="{OnIdiom Phone='16,18,16,12', Desktop='28,26,28,14'}" ColumnDefinitions="*,Auto" ColumnSpacing="18">
+			<VerticalStackLayout Spacing="3">
+				<Label Text="Customers" Style="{StaticResource LargeTitle}" />
+				<Label Text="Customer records and order history" Style="{StaticResource Caption1}" Opacity="0.55" />
+			</VerticalStackLayout>
+			<Button Grid.Column="1" Text="+  Add customer" Command="{Binding AddCustomerCommand}" Style="{StaticResource PrimaryActionButton}" Padding="18,0" />
+		</Grid>
+		<Border Grid.Row="1" Margin="{OnIdiom Phone='16,0,16,12', Desktop='28,0,28,14'}" Padding="12,2" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+			<Grid ColumnDefinitions="Auto,*">
+				<Image Source="{StaticResource IconSearch}" WidthRequest="20" />
+				<Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Search by name or phone" BackgroundColor="Transparent" ClearButtonVisibility="WhileEditing" />
+			</Grid>
+		</Border>
+		<Grid Grid.Row="2" Padding="{OnIdiom Phone='16,0,16,20', Desktop='28,0,28,28'}">
+			<CollectionView ItemsSource="{Binding FilteredCustomers}" SelectionMode="None">
+				<CollectionView.ItemsLayout>
+					<GridItemsLayout Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}" Orientation="Vertical" HorizontalItemSpacing="12" VerticalItemSpacing="12" />
+				</CollectionView.ItemsLayout>
+				<CollectionView.EmptyView>
+					<VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" Padding="30" MaximumWidthRequest="420">
+						<Image Source="{StaticResource IconPeople}" WidthRequest="42" HeightRequest="42" />
+						<Label Text="No customers yet" Style="{StaticResource Title3}" HorizontalTextAlignment="Center" />
+						<Label Text="Create a customer to start receiving and managing orders." Style="{StaticResource Caption1}" Opacity="0.55" HorizontalTextAlignment="Center" />
+						<Button Text="Add customer" Command="{Binding AddCustomerCommand}" Style="{StaticResource PrimaryActionButton}" />
+					</VerticalStackLayout>
+				</CollectionView.EmptyView>
+				<CollectionView.ItemTemplate>
+					<DataTemplate x:DataType="models:Customer">
+						<Border Padding="16" BackgroundColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+							<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+								<Border WidthRequest="46" HeightRequest="46" BackgroundColor="{StaticResource SoftBlue}" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+									<Image Source="{StaticResource IconPerson}" WidthRequest="22" />
+								</Border>
+								<VerticalStackLayout Grid.Column="1" Spacing="2">
+									<Label Text="{Binding Name}" Style="{StaticResource Body2Strong}" />
+									<Label Text="{Binding Phone}" Style="{StaticResource Caption1}" Opacity="0.58" />
+									<Label Text="{Binding Address}" Style="{StaticResource Caption2}" Opacity="0.45" MaxLines="1" />
+								</VerticalStackLayout>
+								<Label Grid.Column="2" Text="›" FontSize="28" TextColor="{StaticResource PrimaryBlue}" VerticalOptions="Center" />
+							</Grid>
+						</Border>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+			<ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Start" />
+		</Grid>
+	</Grid>
+</ContentPage>
